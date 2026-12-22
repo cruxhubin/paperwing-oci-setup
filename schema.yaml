@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+title: Paperwing email setup
+description: Sets up OCI Email Delivery for your domain and gives you a connection code to paste into Paperwing.
+schemaVersion: 1.1.0
+version: "20190304"
+locale: en
+informationalText: After the job finishes, unlock and copy the connection code below, then paste it into Paperwing. It holds passwords, so do not email it or share it.
+variableGroups:
+  - title: Your email
+    variables:
+      - domain
+      - sender
+      - contact_email
+      - compartment_ocid
+  - title: Filled in by Oracle
+    visible: false
+    variables:
+      - tenancy_ocid
+      - region
+variables:
+  domain:
+    type: string
+    required: true
+    title: Sending domain
+    description: The domain you send email from, such as mail.example.com
+  sender:
+    type: string
+    required: true
+    title: From address
+    description: An address on that domain, such as hello@mail.example.com
+  contact_email:
+    type: string
+    required: true
+    title: Your email
+    description: Oracle sends notices about the two new users here.
+  compartment_ocid:
+    type: oci:identity:compartment:id
+    required: true
+    title: Compartment
+    description: Where to put the email domain and its logs. The one already chosen is fine.
+  tenancy_ocid:
+    type: string
+    title: Tenancy
+  region:
+    type: oci:identity:region:name
+    title: Region
+outputGroups:
+  - title: Paste into Paperwing
+    outputs:
+      - connection_code
+outputs:
+  connection_code:
+    type: copyableString
+    title: Connection code
+    displayText: Connection code
+    sensitive: true
